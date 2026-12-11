@@ -243,9 +243,18 @@ def main() -> None:
         if selected_mode == "margin":
             margin_choice = st.radio(
                 "Trayectoria de márgenes",
-                ["Convergencia lineal al Año 10", "Ajuste paralelo a la curva original"],
+                [
+                    "Convergencia lineal al Año 10",
+                    "Ajuste paralelo a la curva original",
+                    "Solo Margen Terminal (dejar Años 1-10 intactos)",
+                ],
             )
-            margin_sub_mode = "converge" if "Convergencia" in margin_choice else "parallel"
+            if "Convergencia" in margin_choice:
+                margin_sub_mode = "converge"
+            elif "paralelo" in margin_choice:
+                margin_sub_mode = "parallel"
+            else:
+                margin_sub_mode = "terminal_only"
 
         run_all_btn = st.button("🚀 Calcular todas las variables simultáneamente", use_container_width=True)
 

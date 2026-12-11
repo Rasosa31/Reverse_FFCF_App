@@ -241,7 +241,9 @@ def _build_price_evaluator(
 
         def eval_margin(x: float) -> float:
             inp = copy.deepcopy(base_inputs)
-            if sub_mode == "parallel":
+            if sub_mode == "terminal_only":
+                inp["terminal_operating_margin"] = x
+            elif sub_mode == "parallel":
                 delta = x - base_term_margin
                 inp["op_margin"] = [m + delta for m in orig_opm]
                 inp["terminal_operating_margin"] = x
